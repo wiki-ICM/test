@@ -20,12 +20,52 @@
     };
   }, { once: true });
 
+  const words = (value) => value.trim().replace(/\s+/g, " ");
+  let courseQuery = "";
   self.addEventListener("message", ({ data: message }) => {
     // Material's QUERY message: normalize before wildcard and query processing.
     if (message.type === 2) {
       message.data = normalize(message.data);
+      courseQuery = words(message.data).replace(/^"([^"]+)"$/, "$1");
     }
   });
+
+  const send = self.postMessage.bind(self);
+  self.postMessage = (message) => {
+    if (message.type === 3) {
+      // Prefer exact names, then partial course names, not incidental matches
+      // in the context. Keep Material's order inside each tier.
+      const exactCourses = [];
+      const exactPages = [];
+      const matchingCourses = [];
+      const others = [];
+      for (const group of message.data.items) {
+        const item = group[0];
+        const course = item.wikiCourse;
+        if (course) {
+          item.location = course.url;
+          if (course.names.some((name) => words(normalize(name)) === courseQuery)) {
+            exactCourses.push(group);
+            continue;
+          }
+          if (item.title.includes("<mark>")) {
+            matchingCourses.push(group);
+            continue;
+          }
+        } else {
+          const page = group.find((doc) => !doc.parent);
+          const title = page?.title.replace(/<[^>]*>/g, "");
+          if (title && words(normalize(title)) === courseQuery) {
+            exactPages.push(group);
+            continue;
+          }
+        }
+        others.push(group);
+      }
+      message.data.items = exactCourses.concat(exactPages, matchingCourses, others);
+    }
+    send(message);
+  };
 })();
 
 "use strict";(()=>{var xe=Object.create;var G=Object.defineProperty,ve=Object.defineProperties,Se=Object.getOwnPropertyDescriptor,Te=Object.getOwnPropertyDescriptors,Qe=Object.getOwnPropertyNames,J=Object.getOwnPropertySymbols,Ee=Object.getPrototypeOf,Z=Object.prototype.hasOwnProperty,be=Object.prototype.propertyIsEnumerable;var K=Math.pow,X=(t,e,r)=>e in t?G(t,e,{enumerable:!0,configurable:!0,writable:!0,value:r}):t[e]=r,_=(t,e)=>{for(var r in e||(e={}))Z.call(e,r)&&X(t,r,e[r]);if(J)for(var r of J(e))be.call(e,r)&&X(t,r,e[r]);return t},B=(t,e)=>ve(t,Te(e));var Le=(t,e)=>()=>{try{return e||t((e={exports:{}}).exports,e),e.exports}catch(r){throw e=0,r}};var we=(t,e,r,n)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of Qe(e))!Z.call(t,i)&&i!==r&&G(t,i,{get:()=>e[i],enumerable:!(n=Se(e,i))||n.enumerable});return t};var Pe=(t,e,r)=>(r=t!=null?xe(Ee(t)):{},we(e||!t||!t.__esModule?G(r,"default",{value:t,enumerable:!0}):r,t));var W=(t,e,r)=>new Promise((n,i)=>{var s=u=>{try{a(r.next(u))}catch(c){i(c)}},o=u=>{try{a(r.throw(u))}catch(c){i(c)}},a=u=>u.done?n(u.value):Promise.resolve(u.value).then(s,o);a((r=r.apply(t,e)).next())});var re=Le((ee,te)=>{/**
