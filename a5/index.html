@@ -47,9 +47,7 @@
   
       
     
-  
-    <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
     
       <link rel="stylesheet" href="../extra.wiki-92100a6c4fff.css">
@@ -247,20 +245,20 @@
 <p>Archivo del material publicado anteriormente. <a href="../a121/#ano-5">Ver la malla 2021 completa</a>.</p>
 <p class="wiki-note">Los enlaces de asignaturas abren Google Drive.</p>
 
-<nav class="wiki-year-selector" aria-label="Años académicos"><a href="../a2/">2° año</a><a href="../a3/">3° año</a><a href="../a4/">4° año</a><a href="./" aria-current="page">5° año</a><a href="../a6/">6° año</a></nav>
+<nav class="wiki-year-selector" data-curriculum-plan="2021" aria-label="Años académicos"><a href="../a2/" data-select-year="2">2° año</a><a href="../a3/" data-select-year="3">3° año</a><a href="../a4/" data-select-year="4">4° año</a><a href="./" data-select-year="5" aria-current="page">5° año</a><a href="../a6/" data-select-year="6">6° año</a></nav>
 
 <div class="curriculum-grid" id="ano-5" data-year="5">
 <section class="wiki-semester"><span id="semestre-1" class="wiki-legacy-anchor"></span><h2 id="semestre-9">Semestre 9</h2>
 <ul class="wiki-course-list">
-<li><a class="course-link wiki-course-row" href="https://drive.google.com/drive/folders/1BbxCkqn4Ext3nBBXX89tBLKbZjvIOC2j?usp=sharing"><span class="wiki-course-name">Elementos Finitos</span></a></li>
-<li><a class="course-link wiki-course-row" href="https://drive.google.com/drive/folders/1sqqm8nl7YGpwVISiiaEIxf-Fu7JFFG0c?usp=sharing"><span class="wiki-course-name">Procesos Estocásticos</span></a></li>
-<li><a class="course-link wiki-course-row" href="https://drive.google.com/drive/folders/1g1mitJ8Risuiul_k7uDgVM9GVnDLtd14?usp=sharing"><span class="wiki-course-name">Optimización III</span></a></li>
-<li><a class="course-link wiki-course-row" href="https://drive.google.com/drive/folders/1kg6YD8DRl5x_P_FrM4__UL3SdDyQFT6M?usp=sharing"><span class="wiki-course-name">Sistemas de Computación</span></a></li>
+<li><a class="course-link wiki-course-row" data-course-id="elementos-finitos" href="https://drive.google.com/drive/folders/1BbxCkqn4Ext3nBBXX89tBLKbZjvIOC2j?usp=sharing"><span class="wiki-course-name">Elementos Finitos</span></a></li>
+<li><a class="course-link wiki-course-row" data-course-id="estocasticos" href="https://drive.google.com/drive/folders/1sqqm8nl7YGpwVISiiaEIxf-Fu7JFFG0c?usp=sharing"><span class="wiki-course-name">Procesos Estocásticos</span></a></li>
+<li><a class="course-link wiki-course-row" data-course-id="optimizacion-iii" href="https://drive.google.com/drive/folders/1g1mitJ8Risuiul_k7uDgVM9GVnDLtd14?usp=sharing"><span class="wiki-course-name">Optimización III</span></a></li>
+<li><a class="course-link wiki-course-row" data-course-id="sistemas-computacion" href="https://drive.google.com/drive/folders/1kg6YD8DRl5x_P_FrM4__UL3SdDyQFT6M?usp=sharing"><span class="wiki-course-name">Sistemas de Computación</span></a></li>
 </ul></section>
 <section class="wiki-semester"><span id="semestre-2" class="wiki-legacy-anchor"></span><h2 id="semestre-10">Semestre 10</h2>
 <ul class="wiki-course-list">
-<li><a class="course-link wiki-course-row" href="https://drive.google.com/drive/folders/1Kmr-OYsg4D3TxQGU6VoYvIv-2vGwVia7?usp=sharing"><span class="wiki-course-name">Principios de Ingeneria del Softare</span></a></li>
-<li><a class="course-link wiki-course-row" href="https://drive.google.com/drive/folders/11Ax0XVgj9nvG3jhD3iJXFK7LEcCmY-_c?usp=sharing"><span class="wiki-course-name">Taller III</span></a></li>
+<li><a class="course-link wiki-course-row" data-course-id="software" href="https://drive.google.com/drive/folders/1Kmr-OYsg4D3TxQGU6VoYvIv-2vGwVia7?usp=sharing"><span class="wiki-course-name">Principios de Ingeneria del Softare</span></a></li>
+<li><a class="course-link wiki-course-row" data-course-id="taller-iii" href="https://drive.google.com/drive/folders/11Ax0XVgj9nvG3jhD3iJXFK7LEcCmY-_c?usp=sharing"><span class="wiki-course-name">Taller III</span></a></li>
 </ul></section>
 </div>
 
@@ -289,7 +287,11 @@
         
       </main>
       
-  <footer class="wiki-footer">Proyecto colaborativo de estudiantes de Ingeniería Civil Matemática.</footer>
+  <footer class="wiki-footer">
+    Proyecto colaborativo de estudiantes de Ingeniería Civil Matemática.
+    
+    
+  </footer>
 
     </div>
     <div class="md-dialog" data-md-component="dialog">
@@ -300,16 +302,14 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.wiki-e1b0f0e63e6c.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron resultados", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.wiki-10645c76e7d8.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron resultados", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
   
       <script src="../assets/javascripts/bundle.wiki-ccd8f3447604.js"></script>
       
     
-  
-    <script src="../assets/javascripts/curriculum.wiki-4f838b5794d8.js"></script>
-  
+  <script src="../assets/javascripts/curriculum.wiki-4f838b5794d8.js"></script>
   
 
   </body>

@@ -33,6 +33,8 @@
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
         event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    // Keep Material's instant router from handling this local fragment.
+    event.stopPropagation();
     if (location.hash !== link.hash) history.pushState(null, "", link.hash);
     markYear();
   });
