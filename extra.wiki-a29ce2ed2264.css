@@ -401,7 +401,7 @@ body[data-md-color-scheme] {
 body:has(.wiki-experimental) .wiki-complementary-area [data-course-id="analisis-de-datos"] {
   > .wiki-course-name { flex: 0 1 auto; }
 
-  &::after {
+  > .wiki-course-name::after {
     content: "";
     position: fixed;
     right: 0;
@@ -419,14 +419,14 @@ body:has(.wiki-experimental) .wiki-complementary-area [data-course-id="analisis-
     }
   }
 
-  &:focus-visible::after {
+  &:focus-visible > .wiki-course-name::after {
     visibility: visible;
     transform: none;
     transition-delay: 0s;
   }
 
   @media (hover: hover) {
-    &:has(> .wiki-course-name:hover)::after {
+    > .wiki-course-name:hover::after {
       visibility: visible;
       transform: none;
       transition-delay: 0s;
