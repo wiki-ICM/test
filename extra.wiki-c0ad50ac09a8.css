@@ -397,6 +397,43 @@ body[data-md-color-scheme] {
 }
 .wiki-complementary-area .wiki-directory-link:focus-visible { outline-offset: -3px; }
 
+/* Yogui se asoma solo en la versión experimental. */
+body:has(.wiki-experimental) .wiki-complementary-area [data-course-id="analisis-de-datos"] {
+  > .wiki-course-name { flex: 0 1 auto; }
+
+  &::after {
+    content: "";
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    width: clamp(120px, 22vw, 220px);
+    aspect-ratio: 1;
+    background: url("assets/yogui-curioso.svg") right bottom / contain no-repeat;
+    pointer-events: none;
+    visibility: hidden;
+    transform: translate(55%, 100%);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 320ms cubic-bezier(.2, .85, .4, 1.08), visibility 0s linear 320ms;
+    }
+  }
+
+  &:focus-visible::after {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  @media (hover: hover) {
+    &:has(> .wiki-course-name:hover)::after {
+      visibility: visible;
+      transform: none;
+      transition-delay: 0s;
+    }
+  }
+}
+
 .wiki-electives { display: grid; gap: 10px; margin-top: 20px; }
 .wiki-elective-area { padding: 13px 16px 8px; }
 .wiki-elective-area h2 { margin: 0 0 6px; }
