@@ -409,7 +409,7 @@ body:has(.wiki-experimental) .wiki-complementary-area [data-course-id="analisis-
     z-index: 5;
     width: clamp(120px, 22vw, 220px);
     aspect-ratio: 1;
-    background: url("assets/yogui-curioso.svg") right bottom / contain no-repeat;
+    background: url("assets/yogui-curioso.webp") left top / 152% auto no-repeat;
     pointer-events: none;
     visibility: hidden;
     transform: translate(55%, 100%);
